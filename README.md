@@ -1,23 +1,13 @@
 <div align="center">
-   
+
 <img src="assets/logo_wordmark.svg" alt="Self healing pipeline" width="420">
-
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-core-FF694B?logo=dbt&logoColor=white)
-![LangGraph](https://img.shields.io/badge/agent-LangGraph_ReAct-1C3C3C?logo=langchain&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Airflow](https://img.shields.io/badge/Airflow-orchestrator-017CEE?logo=apacheairflow&logoColor=white)
-![LLM](https://img.shields.io/badge/LLM-OpenAI_compatible-412991?logo=openai&logoColor=white)
-
 
 > An autonomous AI agent that detects, diagnoses, and repairs upstream schema drift
 > in a dbt warehouse — then opens a pull request and waits for a human.
+
 </div>
 
 ![Dasboard](assets/shp-banner.png)
-
 
 ## Overview
 
@@ -76,16 +66,16 @@ python demo.py
 Schema drift is the routine failure mode of every analytics stack that consumes
 external systems. Today, the standard response looks like this:
 
-| Stage | Traditional response | This project |
-| --- | --- | --- |
-| Detection | An engineer notices a failed run | The pipeline failure triggers the agent |
-| Diagnosis | Manual: read logs, query the schema | The agent queries the live schema itself |
-| Fix | Hand-edited SQL | The agent rewrites the model SQL |
-| Verification | Rerun the job and hope | The agent runs dbt tests in a loop until green |
-| Delivery | Manually opened PR | The agent opens the PR; a human merges it |
+| Stage        | Traditional response                | This project                                   |
+| ------------ | ----------------------------------- | ---------------------------------------------- |
+| Detection    | An engineer notices a failed run    | The pipeline failure triggers the agent        |
+| Diagnosis    | Manual: read logs, query the schema | The agent queries the live schema itself       |
+| Fix          | Hand-edited SQL                     | The agent rewrites the model SQL               |
+| Verification | Rerun the job and hope              | The agent runs dbt tests in a loop until green |
+| Delivery     | Manually opened PR                  | The agent opens the PR; a human merges it      |
 
 The goal is not to remove humans from the loop — it is to remove humans from the
-*tedium* of the loop, and to keep them exactly where judgment belongs: reviewing
+_tedium_ of the loop, and to keep them exactly where judgment belongs: reviewing
 the diff.
 
 ## The Demonstration Scenario
@@ -155,17 +145,17 @@ flowchart LR
     AG --> GIT["Git branch + pull request"]
 ```
 
-| Component | Role |
-| --- | --- |
-| PostgreSQL (Docker) | The warehouse holding `raw_orders` and the dbt-built models |
-| dbt | The transformation layer: staging and marts models with tests |
-| Airflow (Docker) | The orchestration plane of the running stack; the custom image includes dbt |
-| `data_generator.py` | Produces realistic mock order rows with Faker |
-| `schema_breaker.py` | The saboteur: simulates upstream schema drift |
-| `agent_tools.py` | The tool layer between the LLM and the system |
-| `agent.py` | LangGraph ReAct agent initialization and the repair loop |
-| `demo.py` | One-click orchestrator for the full break/fix cycle |
-| Git / GitHub | Delivery plane: the agent commits to an isolated branch and opens a PR |
+| Component           | Role                                                                        |
+| ------------------- | --------------------------------------------------------------------------- |
+| PostgreSQL (Docker) | The warehouse holding `raw_orders` and the dbt-built models                 |
+| dbt                 | The transformation layer: staging and marts models with tests               |
+| Airflow (Docker)    | The orchestration plane of the running stack; the custom image includes dbt |
+| `data_generator.py` | Produces realistic mock order rows with Faker                               |
+| `schema_breaker.py` | The saboteur: simulates upstream schema drift                               |
+| `agent_tools.py`    | The tool layer between the LLM and the system                               |
+| `agent.py`          | LangGraph ReAct agent initialization and the repair loop                    |
+| `demo.py`           | One-click orchestrator for the full break/fix cycle                         |
+| Git / GitHub        | Delivery plane: the agent commits to an isolated branch and opens a PR      |
 
 The agent talks to any OpenAI-compatible endpoint (OpenAI, Groq, Zhipu AI, or
 similar), so the reasoning engine is swappable without touching the tool layer.
@@ -175,13 +165,13 @@ similar), so the reasoning engine is swappable without touching the tool layer.
 The agent does not run free-form shell commands. Every action passes through a
 narrow, auditable set of Python functions in `src/agent_tools.py`:
 
-| Capability | What it does |
-| --- | --- |
-| Inspect the live schema | Queries the database catalog so the agent sees what columns exist now, not what the error claims |
-| Read a model file | Loads a model's `.sql` from disk into the agent's context |
-| Write a model file | Persists the agent's rewritten SQL to disk |
+| Capability              | What it does                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| Inspect the live schema | Queries the database catalog so the agent sees what columns exist now, not what the error claims    |
+| Read a model file       | Loads a model's `.sql` from disk into the agent's context                                           |
+| Write a model file      | Persists the agent's rewritten SQL to disk                                                          |
 | Run dbt (build / tests) | Executes the dbt suite and returns the raw output — the agent's ground truth for success or failure |
-| Git operations | Branch, commit, and push the verified fix |
+| Git operations          | Branch, commit, and push the verified fix                                                           |
 
 Because all reach flows through these functions, the blast radius is bounded:
 the agent can touch model files and feature branches, but the database schema
@@ -395,8 +385,6 @@ Ideas for extending this project further:
 Pull requests are welcome. If you extend the drift scenarios or the agent's
 toolkit, please run `demo.py` end to end and include the agent's transcript in
 your PR description so reviewers can see the loop converge.
-
-
 
 <div align="center">
 
