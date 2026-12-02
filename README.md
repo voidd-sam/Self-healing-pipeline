@@ -7,7 +7,7 @@
 
 </div>
 
-![Dasboard](assets/shp-banner.png)
+![Dasboard](assets/shp-banner.svg)
 
 ## Overview
 
