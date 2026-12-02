@@ -2,7 +2,7 @@
 
 <img src="assets/logo_wordmark.svg" alt="Self healing pipeline" width="420">
 
-> An autonomous agent that detects, diagnoses, and repairs upstream schema drift
+> An llm agent that detects, diagnoses, and repairs upstream schema drift
 > in a dbt warehouse — then opens a pull request on github.
 
 </div>
