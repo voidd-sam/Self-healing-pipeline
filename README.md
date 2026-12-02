@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="assets/shp-logo.png" alt="logo" width="240">
+<img src="assets/shp-logo.svg" alt="logo" width="240">
 
 > An llm agent that detects, diagnoses, and repairs upstream schema drift
 > in a dbt warehouse — then opens a pull request on github.
 
 </div>
 
-![Dasboard](assets/shp-banner.svg)
+![Dasboard](assets/shp-banner.png)
 
 ## Overview
 
